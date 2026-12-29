@@ -1,0 +1,14 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o island-pill-source.zip
+      - run: cargo test --manifest-path rust/Cargo.toml
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: island-pill
+          path: island-pill.apk
